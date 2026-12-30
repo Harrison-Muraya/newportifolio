@@ -1,3 +1,5 @@
+import uuid
+
 from django.db import models
 from django.contrib.auth.models import User
 from django.utils import timezone
@@ -108,3 +110,45 @@ class Project(models.Model):
 
     def get_tags_list(self):
         return [t.strip() for t in self.tags.split(',') if t.strip()]
+
+
+class DarajaTransaction(models.Model):
+    STATUS_PENDING = 'pending'
+    STATUS_SUCCESS = 'success'
+    STATUS_FAILED = 'failed'
+    STATUS_CANCELLED = 'cancelled'
+    STATUS_ERROR = 'error'
+
+    STATUS_CHOICES = [
+        (STATUS_PENDING, 'Pending'),
+        (STATUS_SUCCESS, 'Success'),
+        (STATUS_FAILED, 'Failed'),
+        (STATUS_CANCELLED, 'Cancelled'),
+        (STATUS_ERROR, 'Error'),
+    ]
+
+    public_id = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+    merchant_request_id = models.CharField(max_length=100, blank=True)
+    checkout_request_id = models.CharField(max_length=100, blank=True)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    phone_masked = models.CharField(max_length=32)
+    status = models.CharField(
+        max_length=12,
+        choices=STATUS_CHOICES,
+        default=STATUS_PENDING,
+    )
+    response_code = models.CharField(max_length=20, blank=True)
+    response_description = models.CharField(max_length=255, blank=True)
+    customer_message = models.CharField(max_length=255, blank=True)
+    result_code = models.CharField(max_length=20, blank=True)
+    result_description = models.CharField(max_length=255, blank=True)
+    mpesa_receipt = models.CharField(max_length=100, blank=True)
+    callback_received_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.phone_masked} - KES {self.amount} - {self.status}"

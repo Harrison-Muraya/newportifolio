@@ -95,10 +95,10 @@
 
     if (hooks.onStart) hooks.onStart();
 
-    // Prefer the public agent URL from the browser (CORS). This avoids
-    // PythonAnywhere free-account outbound blocks to a home IP.
-    var endpoint = window.AGENT_CHAT_URL || "/chat/stream/";
-    var direct = endpoint.indexOf("http") === 0;
+    // The browser uses the Django proxy. It avoids CORS, mixed-content,
+    // Cloudflare tunnel rotation, and exposure of the server integration URL.
+    var endpoint = "/chat/stream/";
+    var direct = false;
     var headers = {
       "Content-Type": "application/json",
       Accept: "text/event-stream"
@@ -115,10 +115,15 @@
       headers: headers,
       body: JSON.stringify(payload)
     }).then(function (res) {
-      if (!res.ok || !res.body) {
-        return res.json().then(function (data) {
+      if (!res.ok) {
+        return res.json().catch(function () {
+          throw new Error("The agent is temporarily unavailable.");
+        }).then(function (data) {
           throw new Error((data && data.detail) || "The agent could not answer.");
         });
+      }
+      if (!res.body) {
+        throw new Error("The agent returned an empty response.");
       }
 
       var reader = res.body.getReader();
@@ -153,6 +158,9 @@
           buffer = parts.pop() || "";
           for (var i = 0; i < parts.length; i++) parseSseChunk(parts[i], handleEvent);
           return pump();
+        }).catch(function (error) {
+          if (error && error.message) throw error;
+          throw new Error("The agent is temporarily unavailable.");
         });
       }
 

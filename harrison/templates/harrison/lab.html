@@ -40,11 +40,15 @@
 
   <div id="stk-demo" class="stk-demo">
     <h2>M-Pesa STK push</h2>
-    <p>A fake prompt so you can see the flow. Nothing is charged.</p>
+    {% if daraja_configured %}
+    <p>Live Daraja mode is configured. Confirmation is accepted only after a verified callback.</p>
+    {% else %}
+    <p>Credentials are not configured. The form will not send or pretend to confirm a payment.</p>
+    {% endif %}
     <form id="stk-form">
-      <input id="stk-phone" inputmode="numeric" placeholder="07XX XXX XXX" aria-label="Phone">
-      <input id="stk-amount" type="number" min="1" value="100" aria-label="Amount">
-      <button type="submit">Send prompt</button>
+      <input id="stk-phone" inputmode="numeric" placeholder="2547XX XXX XXX" aria-label="Phone">
+      <input id="stk-amount" type="number" min="1" max="70000" step="1" value="100" aria-label="Amount">
+      <button type="submit">{% if daraja_configured %}Send Daraja prompt{% else %}Check live setup{% endif %}</button>
     </form>
     <ol id="stk-steps" class="stk-steps" aria-live="polite"></ol>
   </div>

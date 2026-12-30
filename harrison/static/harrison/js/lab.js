@@ -204,47 +204,110 @@
       var current = ++runId;
       var phone = phoneInput.value.trim();
       var digits = phone.replace(/\D/g, '');
-      if (digits.length < 9) {
+      if (digits.length < 9 || digits.length > 12) {
         steps.textContent = '';
         writeStep('Use a phone number with at least 9 digits.');
         return;
       }
       var amountText = amountInput.value.trim();
       var amount = Number(amountText);
-      if (amountText === '' || !Number.isFinite(amount) || amount < 1) {
+      if (amountText === '' || !Number.isFinite(amount) || amount < 1 || amount > 70000 || amount % 1 !== 0) {
         steps.textContent = '';
-        writeStep('Enter an amount of at least 1.');
+        writeStep('Enter a whole-number amount from KES 1 to 70,000.');
         return;
       }
       if (window.portfolioTrack) window.portfolioTrack('demo_started', { demo: 'stk' });
 
-      var messages = [
-        'Sending STK push for KES ' + amountText + ' to ' + phone,
-        'Waiting for the PIN on the phone',
-        'Payment accepted',
-        'Nothing was charged. This is a demo.'
-      ];
       steps.textContent = '';
-      var active = null;
+      var submitting = writeStep('Requesting a Daraja STK prompt...');
+      submitting.classList.add('is-active');
+      var submitButton = form.querySelector('button[type="submit"]');
+      if (submitButton) submitButton.disabled = true;
 
-      function reveal(text, index) {
+      fetch('/payments/daraja/stk/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': window.CSRF_TOKEN || ''
+        },
+        body: JSON.stringify({ phone: digits, amount: amount })
+      }).then(function (response) {
+        return response.json().catch(function () {
+          throw new Error('The payment service returned an invalid response.');
+        }).then(function (data) {
+          if (!response.ok) {
+            throw new Error(data.detail || 'The live payment request is unavailable.');
+          }
+          return data;
+        });
+      }).then(function (data) {
         if (current !== runId) return;
-        if (active) {
-          active.classList.remove('is-active');
-          active.classList.add('is-done');
-        }
-        var item = writeStep(text);
-        item.classList.add('is-active');
-        active = item;
-        if (index === messages.length - 1 && window.portfolioTrack) {
-          window.portfolioTrack('demo_completed', { demo: 'stk' });
-        }
-      }
+        submitting.classList.remove('is-active');
+        submitting.classList.add('is-done');
+        var waiting = writeStep(data.customer_message || 'STK prompt accepted. Check your phone.');
+        waiting.classList.add('is-active');
+        if (!data.public_id) throw new Error('Daraja did not provide a transaction identifier.');
 
-      var delay = motionReduced() ? 0 : 700;
-      messages.forEach(function (text, index) {
-        if (delay === 0) reveal(text, index);
-        else timers.push(setTimeout(function () { reveal(text, index); }, index * delay));
+        var attempts = 0;
+        function poll() {
+          if (current !== runId) return;
+          attempts += 1;
+          fetch('/payments/daraja/status/' + encodeURIComponent(data.public_id) + '/')
+            .then(function (response) {
+              if (!response.ok) throw new Error('The payment status could not be verified.');
+              return response.json();
+            })
+            .then(function (statusData) {
+              if (current !== runId) return;
+              if (statusData.status === 'success') {
+                waiting.classList.remove('is-active');
+                waiting.classList.add('is-done');
+                var confirmed = writeStep(
+                  statusData.mpesa_receipt
+                    ? 'Payment confirmed by callback. Receipt: ' + statusData.mpesa_receipt
+                    : 'Payment confirmed by callback.'
+                );
+                confirmed.classList.add('is-done');
+                if (window.portfolioTrack) window.portfolioTrack('demo_completed', { demo: 'stk', verified: true });
+                if (submitButton) submitButton.disabled = false;
+                return;
+              }
+              if (statusData.status === 'cancelled') {
+                waiting.classList.remove('is-active');
+                waiting.classList.add('is-done');
+                writeStep('The customer cancelled the payment request.');
+                if (submitButton) submitButton.disabled = false;
+                return;
+              }
+              if (statusData.status === 'failed' || statusData.status === 'error') {
+                waiting.classList.remove('is-active');
+                waiting.classList.add('is-done');
+                writeStep(statusData.message || 'Daraja reported that the payment failed.');
+                if (submitButton) submitButton.disabled = false;
+                return;
+              }
+              if (attempts >= 40) {
+                waiting.classList.remove('is-active');
+                writeStep('Still pending. Refresh later to check the callback status.');
+                if (submitButton) submitButton.disabled = false;
+                return;
+              }
+              timers.push(setTimeout(poll, 3000));
+            })
+            .catch(function (error) {
+              if (current !== runId) return;
+              waiting.classList.remove('is-active');
+              writeStep(error.message || 'The payment status could not be verified.');
+              if (submitButton) submitButton.disabled = false;
+            });
+        }
+        timers.push(setTimeout(poll, 1500));
+      }).catch(function (error) {
+        if (current !== runId) return;
+        submitting.classList.remove('is-active');
+        submitting.classList.add('is-done');
+        writeStep(error.message || 'No payment request was sent.');
+        if (submitButton) submitButton.disabled = false;
       });
     });
   }

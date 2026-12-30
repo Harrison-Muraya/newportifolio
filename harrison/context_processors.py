@@ -6,6 +6,6 @@ def agent(request):
         "AGENT_CHAT_URL": getattr(
             settings,
             "AGENT_CHAT_URL",
-            "https://supervisors-moral-dive-program.trycloudflare.com/chat",
+            "",
         ),
     }

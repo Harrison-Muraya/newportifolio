@@ -1,0 +1,1048 @@
+{
+    "owner":  "Harrison-Muraya",
+    "source":  "GitHub public repository list",
+    "generatedAt":  "2026-12-30T01:37:46.1054500Z",
+    "count":  104,
+    "repositories":  [
+                         {
+                             "name":  "newportifolio",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/newportifolio",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-11-14T02:52:24Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "ip_camera_system",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/ip_camera_system",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-11-10T09:42:47Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "Naomi-MK-NextJS",
+                             "description":  null,
+                             "technology":  "TypeScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/Naomi-MK-NextJS",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-12-15T15:04:08Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "crywan-django",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/crywan-django",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-12-04T07:10:05Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "taroska-executives.afripixelprojects.com",
+                             "description":  null,
+                             "technology":  "Blade",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/taroska-executives.afripixelprojects.com",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-12-20T19:27:26Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "Digit-Assays",
+                             "description":  null,
+                             "technology":  "TypeScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/Digit-Assays",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-12-17T08:22:35Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "Alpha-Loans",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/Alpha-Loans",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-11-09T18:06:13Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "afripixel-django",
+                             "description":  null,
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/afripixel-django",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-12-02T20:35:52Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "taroska-executives",
+                             "description":  null,
+                             "technology":  "PHP",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/taroska-executives",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-11-11T08:27:47Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "harrison-agent",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/harrison-agent",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-11-10T11:51:52Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "hosting",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/hosting",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-11-10T09:52:43Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "quick-errands",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/quick-errands",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-11-09T05:11:21Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "sunne",
+                             "description":  null,
+                             "technology":  "Kotlin",
+                             "category":  "Mobile \u0026 desktop",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/sunne",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-11-08T19:42:50Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "ashkey-flutter",
+                             "description":  null,
+                             "technology":  "Dart",
+                             "category":  "Mobile \u0026 desktop",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/ashkey-flutter",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-11-08T19:36:42Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "ip_camera_mobile_app",
+                             "description":  null,
+                             "technology":  "Dart",
+                             "category":  "Mobile \u0026 desktop",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/ip_camera_mobile_app",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-11-08T17:29:34Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "ridedelivery",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/ridedelivery",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-11-05T11:56:11Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "kena",
+                             "description":  null,
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/kena",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-10-30T08:15:45Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "sunne_frontend_2",
+                             "description":  null,
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/sunne_frontend_2",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-10-21T18:00:15Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "streaming_video",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/streaming_video",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-10-21T12:20:10Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "demoAfripixwl",
+                             "description":  null,
+                             "technology":  "TypeScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/demoAfripixwl",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-10-15T07:57:57Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "image_searcher",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/image_searcher",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-09-24T13:52:36Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "AI-Agent",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/AI-Agent",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-09-21T08:06:28Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "Industrial-Showcase",
+                             "description":  null,
+                             "technology":  "TypeScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/Industrial-Showcase",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-09-09T14:04:51Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "afripixelmain-mine",
+                             "description":  null,
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/afripixelmain-mine",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-08-25T06:17:39Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "lovarble-code",
+                             "description":  null,
+                             "technology":  "Not recorded",
+                             "category":  "Experimental \u0026 learning",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/lovarble-code",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-08-06T06:21:51Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "Malel-Heights-Showcase",
+                             "description":  null,
+                             "technology":  "TypeScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/Malel-Heights-Showcase",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-08-04T10:47:38Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "leanRetrofit",
+                             "description":  null,
+                             "technology":  "Kotlin",
+                             "category":  "Mobile \u0026 desktop",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/leanRetrofit",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-07-08T19:34:58Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "streamsync",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/streamsync",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-06-26T20:41:15Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "streamsync-old",
+                             "description":  null,
+                             "technology":  "Not recorded",
+                             "category":  "Experimental \u0026 learning",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/streamsync-old",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-06-26T20:40:48Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "ComposerApp",
+                             "description":  null,
+                             "technology":  "Kotlin",
+                             "category":  "Mobile \u0026 desktop",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/ComposerApp",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-06-15T20:47:15Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "AshKey-app",
+                             "description":  "initial commit",
+                             "technology":  "Kotlin",
+                             "category":  "Mobile \u0026 desktop",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/AshKey-app",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-06-14T14:16:49Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "fastapiAuthentication",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/fastapiAuthentication",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-05-31T19:30:23Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "ashkey",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/ashkey",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-05-27T20:19:53Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "n8n-proj",
+                             "description":  null,
+                             "technology":  "Not recorded",
+                             "category":  "Experimental \u0026 learning",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/n8n-proj",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-03-21T20:44:28Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "sunne_frontend",
+                             "description":  null,
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/sunne_frontend",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-17T18:04:09Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "sunne-forntend",
+                             "description":  null,
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/sunne-forntend",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-17T14:49:09Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "test-themes",
+                             "description":  null,
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/test-themes",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-15T21:05:01Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "sune-backend",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/sune-backend",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T13:19:25Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "sune",
+                             "description":  "initial commit",
+                             "technology":  "Kotlin",
+                             "category":  "Mobile \u0026 desktop",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/sune",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-05T08:00:47Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "My_Application",
+                             "description":  "initial commit",
+                             "technology":  "Kotlin",
+                             "category":  "Mobile \u0026 desktop",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/My_Application",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-04T17:45:13Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "streaming_platform",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/streaming_platform",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-26T20:39:09Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "knbs",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/knbs",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-01-26T16:29:06Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "modal-project",
+                             "description":  null,
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/modal-project",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-01-13T20:37:12Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "vue-js",
+                             "description":  null,
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/vue-js",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-01-10T20:09:15Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "L-SalesPro",
+                             "description":  null,
+                             "technology":  "PHP",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/L-SalesPro",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:15Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "sanctum_test",
+                             "description":  null,
+                             "technology":  "Blade",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/sanctum_test",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-03T17:26:55Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "kotlin-oop",
+                             "description":  null,
+                             "technology":  "Kotlin",
+                             "category":  "Mobile \u0026 desktop",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/kotlin-oop",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-12-06T12:34:10Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "kotlin-practice",
+                             "description":  null,
+                             "technology":  "Kotlin",
+                             "category":  "Mobile \u0026 desktop",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/kotlin-practice",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-12-06T12:34:11Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "jrc-church",
+                             "description":  null,
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/jrc-church",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:17Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "Django-crud",
+                             "description":  null,
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/Django-crud",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:18Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "moviestore",
+                             "description":  null,
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/moviestore",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-11-11T13:46:04Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "StreamingTV",
+                             "description":  null,
+                             "technology":  "Kotlin",
+                             "category":  "Mobile \u0026 desktop",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/StreamingTV",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-11-30T09:45:56Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "streaming_movies",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/streaming_movies",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-11-30T09:46:01Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "streaming_backend",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/streaming_backend",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:20Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "python_recap",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/python_recap",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-11-30T09:46:03Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "channel-test",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/channel-test",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-11-30T09:46:07Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "Data-structures-and-algorthims",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/Data-structures-and-algorthims",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:23Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "bot",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/bot",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-11-30T09:46:11Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "practice",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/practice",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-11-30T09:46:14Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "oop-php-",
+                             "description":  null,
+                             "technology":  "PHP",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/oop-php-",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-08-23T08:29:35Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "final-alpha",
+                             "description":  null,
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/final-alpha",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-06-23T20:58:55Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "alphamovies",
+                             "description":  null,
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/alphamovies",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:25Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "alphamovie-old",
+                             "description":  null,
+                             "technology":  "TypeScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/alphamovie-old",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-06-23T20:58:59Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "react-app",
+                             "description":  null,
+                             "technology":  "TypeScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/react-app",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:25Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "ScriptScholar",
+                             "description":  null,
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/ScriptScholar",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:26Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "swiftdonation",
+                             "description":  null,
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/swiftdonation",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-01-22T16:17:44Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "tutor",
+                             "description":  null,
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/tutor",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-06-23T20:59:22Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "mail-extractor-",
+                             "description":  "the code extract mail to spreadsheet format (csv file)",
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/mail-extractor-",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-06-23T20:59:23Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "blockchain-niming-process",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/blockchain-niming-process",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:27Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "pozzyscheme",
+                             "description":  null,
+                             "technology":  "Not recorded",
+                             "category":  "Experimental \u0026 learning",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/pozzyscheme",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-06-23T20:59:16Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "domains-kenya",
+                             "description":  null,
+                             "technology":  "Blade",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/domains-kenya",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-06-23T20:59:15Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "vormia",
+                             "description":  "Vormia speeds up Laravel  development with tools for image manipulation, backend setup, notifications, data hierarchy, and admin roles. Ideal for teams maintaining coding standards while writing custom code. Not a FilamentPHP alternative. 🚀",
+                             "technology":  "PHP",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/vormia",
+                             "status":  "Fork / derivative",
+                             "updatedAt":  "2026-02-10T12:09:29Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "Harrison-Muraya",
+                             "description":  null,
+                             "technology":  "Not recorded",
+                             "category":  "Experimental \u0026 learning",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/Harrison-Muraya",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:31Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "laravel-basic",
+                             "description":  null,
+                             "technology":  "PHP",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/laravel-basic",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:32Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "blog_laravel",
+                             "description":  null,
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/blog_laravel",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:33Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "new-blog",
+                             "description":  null,
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/new-blog",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:34Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "laravel-blog",
+                             "description":  null,
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/laravel-blog",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:36Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "todo_js",
+                             "description":  null,
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/todo_js",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:37Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "into-to-js",
+                             "description":  "intoduction to javascripts",
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/into-to-js",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:38Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "understandind-js",
+                             "description":  null,
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/understandind-js",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-06-23T20:59:54Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "shopping-list",
+                             "description":  null,
+                             "technology":  "JavaScript",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/shopping-list",
+                             "status":  "Source available",
+                             "updatedAt":  "2025-06-23T20:59:55Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "spam_detect",
+                             "description":  null,
+                             "technology":  "Jupyter Notebook",
+                             "category":  "Data \u0026 research",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/spam_detect",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:39Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "church",
+                             "description":  null,
+                             "technology":  "Blade",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/church",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:41Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "bare-skt-push-",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/bare-skt-push-",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:42Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "plasmodium-detect",
+                             "description":  null,
+                             "technology":  "Not recorded",
+                             "category":  "Experimental \u0026 learning",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/plasmodium-detect",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:43Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "Django-daraja-stk",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/Django-daraja-stk",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:44Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "django-login-register",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/django-login-register",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:45Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "tailwind-css",
+                             "description":  null,
+                             "technology":  "CSS",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/tailwind-css",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:46Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "listings",
+                             "description":  null,
+                             "technology":  "PHP",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/listings",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:47Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "Photo-Gallery",
+                             "description":  "This is a simple but very intuitive photo gallery that enables viewers to check out work done by photographers",
+                             "technology":  "PHP",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/Photo-Gallery",
+                             "status":  "Source available",
+                             "updatedAt":  "2024-09-02T06:52:20Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "harrison-muraya.github.io",
+                             "description":  "know more about me ",
+                             "technology":  "HTML",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/harrison-muraya.github.io",
+                             "status":  "Source available",
+                             "updatedAt":  "2026-02-10T12:09:48Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "Employee-management-system",
+                             "description":  null,
+                             "technology":  "C#",
+                             "category":  "Desktop \u0026 enterprise",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/Employee-management-system",
+                             "status":  "Source available",
+                             "updatedAt":  "2024-03-08T05:18:40Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "asymmetric-encryption",
+                             "description":  "public key for encryption and a private key for decryption.",
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/asymmetric-encryption",
+                             "status":  "Source available",
+                             "updatedAt":  "2024-03-08T05:18:42Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "crud-operations-with-C-",
+                             "description":  null,
+                             "technology":  "Not recorded",
+                             "category":  "Experimental \u0026 learning",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/crud-operations-with-C-",
+                             "status":  "Source available",
+                             "updatedAt":  "2024-03-08T05:18:43Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "Stack-operation",
+                             "description":  null,
+                             "technology":  "C++",
+                             "category":  "Systems \u0026 algorithms",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/Stack-operation",
+                             "status":  "Source available",
+                             "updatedAt":  "2024-03-08T05:18:44Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "portfolio",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/portfolio",
+                             "status":  "Source available",
+                             "updatedAt":  "2024-03-08T05:18:45Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "crud",
+                             "description":  " laravel crud project , create blog, edit and delete",
+                             "technology":  "PHP",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/crud",
+                             "status":  "Source available",
+                             "updatedAt":  "2024-03-08T05:18:46Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "smile-Detect",
+                             "description":  null,
+                             "technology":  "Python",
+                             "category":  "Backend \u0026 data",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/smile-Detect",
+                             "status":  "Source available",
+                             "updatedAt":  "2024-03-08T05:18:48Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "game",
+                             "description":  null,
+                             "technology":  "Java",
+                             "category":  "Mobile \u0026 desktop",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/game",
+                             "status":  "Source available",
+                             "updatedAt":  "2024-03-08T05:18:50Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "poin-of-sale",
+                             "description":  null,
+                             "technology":  "C#",
+                             "category":  "Desktop \u0026 enterprise",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/poin-of-sale",
+                             "status":  "Source available",
+                             "updatedAt":  "2024-03-08T05:18:51Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "decentralized-currency",
+                             "description":  null,
+                             "technology":  "CSS",
+                             "category":  "Web \u0026 mobile",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/decentralized-currency",
+                             "status":  "Source available",
+                             "updatedAt":  "2024-03-08T05:18:54Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "daraja_api",
+                             "description":  null,
+                             "technology":  "PHP",
+                             "category":  "Web applications",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/daraja_api",
+                             "status":  "Source available",
+                             "updatedAt":  "2024-10-03T10:17:25Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "daraja-api",
+                             "description":  null,
+                             "technology":  "Not recorded",
+                             "category":  "Experimental \u0026 learning",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/daraja-api",
+                             "status":  "Source available",
+                             "updatedAt":  "2023-02-15T14:08:11Z",
+                             "sourceVerified":  true
+                         },
+                         {
+                             "name":  "new",
+                             "description":  null,
+                             "technology":  "Not recorded",
+                             "category":  "Experimental \u0026 learning",
+                             "repositoryUrl":  "https://github.com/Harrison-Muraya/new",
+                             "status":  "Source available",
+                             "updatedAt":  "2023-04-04T10:11:48Z",
+                             "sourceVerified":  true
+                         }
+                     ]
+}

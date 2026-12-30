@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Private env file on the host (not in git). Used on PythonAnywhere for TEACH_TOKEN.
@@ -13,20 +15,59 @@ if _SECRETS.is_file():
         _key, _val = _line.split("=", 1)
         os.environ.setdefault(_key.strip(), _val.strip().strip('"').strip("'"))
 
-SECRET_KEY = 'django-insecure-uuc2z_%w%&8%dx5uwj98^x!%#ws53eawe3m^xn+wn90u_$@_ga'
+def env_bool(name, default=False):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
 
-DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+DEBUG = env_bool("DEBUG", True)
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or os.environ.get("SECRET_KEY")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured(
+            "DJANGO_SECRET_KEY must be configured when DEBUG=False."
+        )
+    SECRET_KEY = "django-insecure-local-development-only"
 
-# Must be HTTPS when the portfolio is served on HTTPS (mixed-content block otherwise).
-# Quick Cloudflare tunnel to the home agent; override with env AGENT_CHAT_URL when it rotates.
-AGENT_CHAT_URL = os.environ.get(
-    "AGENT_CHAT_URL",
-    "https://supervisors-moral-dive-program.trycloudflare.com/chat",
+allowed_hosts = os.environ.get("ALLOWED_HOSTS", "")
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in allowed_hosts.split(",")
+    if host.strip()
+] or ["127.0.0.1", "localhost", "harrisonmuraya.pythonanywhere.com"]
+
+csrf_origins = os.environ.get("CSRF_TRUSTED_ORIGINS", "")
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in csrf_origins.split(",")
+    if origin.strip()
+]
+
+# Server-only integrations. Values are never rendered into templates or JavaScript.
+AGENT_CHAT_URL = os.environ.get("AGENT_CHAT_URL", "").strip() or (
+    "http://127.0.0.1:2020/chat"
+    if DEBUG
+    else "http://197.248.201.233:2020/chat"
 )
-# Server-only secret for the agent learn API. Never put this in a template or JavaScript.
-TEACH_TOKEN = os.environ.get("TEACH_TOKEN", "")
+TEACH_TOKEN = os.environ.get("TEACH_TOKEN", "").strip()
+
+DARAJA_ENVIRONMENT = os.environ.get("DARAJA_ENVIRONMENT", "sandbox").strip().lower()
+DARAJA_CONSUMER_KEY = os.environ.get("DARAJA_CONSUMER_KEY", "").strip()
+DARAJA_CONSUMER_SECRET = os.environ.get("DARAJA_CONSUMER_SECRET", "").strip()
+DARAJA_SHORT_CODE = os.environ.get("DARAJA_SHORT_CODE", "").strip()
+DARAJA_PASSKEY = os.environ.get("DARAJA_PASSKEY", "").strip()
+DARAJA_CALLBACK_BASE_URL = os.environ.get("DARAJA_CALLBACK_BASE_URL", "").strip().rstrip("/")
+DARAJA_CALLBACK_TOKEN = os.environ.get("DARAJA_CALLBACK_TOKEN", "").strip()
+DARAJA_ACCOUNT_REFERENCE = os.environ.get(
+    "DARAJA_ACCOUNT_REFERENCE",
+    "Harrison Muraya",
+)[:12]
+DARAJA_TRANSACTION_DESCRIPTION = os.environ.get(
+    "DARAJA_TRANSACTION_DESCRIPTION",
+    "Portfolio payment demo",
+)[:13]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -76,29 +117,6 @@ DATABASES = {
     }
 }
 
-# POSTGRESQL DATABASE CONFIGURATION
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql',
-#         'NAME': 'portfolio',
-#         'USER': 'harr',
-#         'PASSWORD': 'harris123', 
-#         'HOST': '192.168.100.45',
-#         'PORT': '5432',
-#     }
-# }
-
-# mysql DATABASE CONFIGURATION
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.mysql',
-#         'NAME': 'portfolio',
-#         'USER': 'harrisonmuraya',
-#         'PASSWORD': 'harris123',
-#         'HOST': 'harrisonmuraya.mysql.pythonanywhere-services.com',     
-#     }
-# }
-
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -124,3 +142,11 @@ LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "31536000"))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True

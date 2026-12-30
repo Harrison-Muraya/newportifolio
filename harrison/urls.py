@@ -11,6 +11,17 @@ urlpatterns = [
     path('chat/', views.agent_chat, name='agent_chat'),
     path('chat/send/', views.agent_chat_send, name='agent_chat_send'),
     path('chat/stream/', views.agent_chat_stream, name='agent_chat_stream'),
+    path('payments/daraja/stk/', views.daraja_stk_push, name='daraja_stk_push'),
+    path(
+        'payments/daraja/status/<uuid:public_id>/',
+        views.daraja_status,
+        name='daraja_status',
+    ),
+    path(
+        'payments/daraja/callback/<str:token>/',
+        views.daraja_callback,
+        name='daraja_callback',
+    ),
     path('login/', views.login_view, name='login'),
     path('register/', views.register_view, name='register'),
     path('logout/', views.logout_view, name='logout'),

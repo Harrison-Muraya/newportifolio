@@ -1,7 +1,9 @@
 import json
+import hmac
 import os
 import urllib.error
 import urllib.request
+from decimal import Decimal, InvalidOperation
 from urllib.parse import urlsplit, urlunsplit
 
 from django.conf import settings
@@ -12,10 +14,27 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import JsonResponse, Http404, StreamingHttpResponse
 from django.views.decorators.http import require_POST, require_http_methods
+from django.views.decorators.csrf import csrf_exempt
 from django.db.models import Count
+from django.utils import timezone
 
-from .models import GalleryImage, ImageLike, ImageComment, ContactMessage, Project
+from .models import (
+    GalleryImage,
+    ImageLike,
+    ImageComment,
+    ContactMessage,
+    Project,
+    DarajaTransaction,
+)
 from .portfolio_data import CASE_STUDIES, SKILL_GROUPS
+from .payments import (
+    DarajaClient,
+    DarajaConfigurationError,
+    DarajaGatewayError,
+    mask_phone,
+    normalize_phone,
+)
+from .knowledge import project_knowledge_reply
 
 PORTFOLIO_SKILLS = [
     ("PHP & Laravel", 90),
@@ -31,20 +50,35 @@ PORTFOLIO_SKILLS = [
 # HOME
 # ─────────────────────────────────────────────
 def home(request):
-    gallery_images = GalleryImage.objects.all()
-    projects = Project.objects.all()
+    gallery_images = GalleryImage.objects.all()[:8]
+    projects = Project.objects.all()[:6]
 
     return render(request, 'harrison/home.html', {
         'gallery_images': gallery_images,
         'projects': projects,
         'skills': PORTFOLIO_SKILLS,
         'case_studies': CASE_STUDIES[:3],
+        'project_count': 80,
+        'case_study_count': len(CASE_STUDIES),
+        'repository_count': 104,
     })
 
 
 def work(request):
+    catalog_path = os.path.join(
+        os.path.dirname(__file__),
+        "project_catalog.json",
+    )
+    github_projects = []
+    try:
+        with open(catalog_path, "r", encoding="utf-8-sig") as catalog_file:
+            github_projects = json.load(catalog_file).get("repositories", [])
+    except (OSError, json.JSONDecodeError):
+        github_projects = []
     return render(request, 'harrison/work.html', {
         'case_studies': CASE_STUDIES,
+        'github_projects': github_projects,
+        'repository_count': len(github_projects),
     })
 
 
@@ -62,16 +96,14 @@ def work_detail(request, slug):
 def lab(request):
     return render(request, 'harrison/lab.html', {
         'case_studies': CASE_STUDIES,
+        'daraja_configured': DarajaClient().configured(),
     })
 
 
 AGENT_CHAT_URL = getattr(
     settings,
     "AGENT_CHAT_URL",
-    os.environ.get(
-        "AGENT_CHAT_URL",
-        "https://supervisors-moral-dive-program.trycloudflare.com/chat",
-    ),
+    os.environ.get("AGENT_CHAT_URL", "").strip(),
 )
 
 INSTANT_FAQ = (
@@ -111,10 +143,52 @@ def instant_faq_reply(message: str) -> str | None:
     # Follow-ups belong to the agent thread (history + canonical).
     if lower.startswith(("and ", "also ", "what about ", "how about ")):
         return None
+    project_reply = project_knowledge_reply(lower)
+    if project_reply:
+        return project_reply
     for keys, reply in INSTANT_FAQ:
         if any(key in lower for key in keys):
             return reply
     return None
+
+
+def agent_chat_urls():
+    candidates = [
+        getattr(settings, "AGENT_CHAT_URL", "") or "",
+        "http://127.0.0.1:2020/chat",
+        "http://197.248.201.233:2020/chat",
+    ]
+    urls = []
+    for candidate in candidates:
+        candidate = str(candidate or "").strip()
+        if candidate and candidate not in urls:
+            urls.append(candidate)
+    return urls
+
+
+def post_agent_chat(body, timeout=12):
+    last_error = None
+    for chat_url in agent_chat_urls():
+        req = urllib.request.Request(
+            chat_url,
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                return json.loads(response.read().decode())
+        except (
+            urllib.error.URLError,
+            urllib.error.HTTPError,
+            TimeoutError,
+            json.JSONDecodeError,
+            ValueError,
+        ) as exc:
+            last_error = exc
+    if last_error is not None:
+        raise last_error
+    raise RuntimeError("The agent is not configured.")
 
 
 def agent_chat(request):
@@ -144,16 +218,16 @@ def agent_chat_send(request):
             if role in ("user", "assistant") and content:
                 history.append({"role": role, "content": content[:4000]})
     body = json.dumps({"message": message, "history": history, "stream": False}).encode()
-    req = urllib.request.Request(
-        AGENT_CHAT_URL,
-        data=body,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
     try:
-        with urllib.request.urlopen(req, timeout=90) as response:
-            data = json.loads(response.read().decode())
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+        data = post_agent_chat(body)
+    except (
+        urllib.error.URLError,
+        urllib.error.HTTPError,
+        TimeoutError,
+        json.JSONDecodeError,
+        RuntimeError,
+        ValueError,
+    ):
         return JsonResponse({"detail": "The agent is not reachable right now."}, status=502)
     reply = str(data.get("reply") or "").strip()
     if not reply:
@@ -196,23 +270,34 @@ def agent_chat_stream(request):
             if role in ("user", "assistant") and content:
                 history.append({"role": role, "content": content[:4000]})
     body = json.dumps({"message": message, "history": history, "stream": True}).encode()
-    req = urllib.request.Request(
-        AGENT_CHAT_URL,
-        data=body,
-        headers={"Content-Type": "application/json", "Accept": "text/event-stream"},
-        method="POST",
-    )
 
     def remote_events():
-        try:
-            with urllib.request.urlopen(req, timeout=90) as response:
-                while True:
-                    chunk = response.read(1024)
-                    if not chunk:
-                        break
-                    yield chunk.decode(errors="replace")
-        except (urllib.error.URLError, TimeoutError):
-            yield f"data: {json.dumps({'error': 'The agent is not reachable right now.'})}\n\n"
+        for chat_url in agent_chat_urls():
+            req = urllib.request.Request(
+                chat_url,
+                data=body,
+                headers={
+                    "Content-Type": "application/json",
+                    "Accept": "text/event-stream",
+                },
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=30) as response:
+                    while True:
+                        chunk = response.read(1024)
+                        if not chunk:
+                            break
+                        yield chunk.decode(errors="replace")
+                    return
+            except (
+                urllib.error.URLError,
+                urllib.error.HTTPError,
+                TimeoutError,
+                ValueError,
+            ):
+                continue
+        yield f"data: {json.dumps({'error': 'The agent is not reachable right now.'})}\n\n"
 
     return StreamingHttpResponse(
         remote_events(),
@@ -222,6 +307,208 @@ def agent_chat_stream(request):
             "X-Accel-Buffering": "no",
         },
     )
+
+
+@require_POST
+def daraja_stk_push(request):
+    try:
+        payload = json.loads(request.body.decode() or "{}")
+    except json.JSONDecodeError:
+        return JsonResponse(
+            {"detail": "Send a valid JSON payment request."},
+            status=400,
+        )
+
+    raw_phone = str(payload.get("phone") or "").strip()
+    raw_amount = str(payload.get("amount") or "").strip()
+    if not raw_phone or not raw_amount:
+        return JsonResponse(
+            {"detail": "Phone number and amount are required."},
+            status=400,
+        )
+
+    try:
+        phone = normalize_phone(raw_phone)
+    except ValueError as exc:
+        return JsonResponse({"detail": str(exc)}, status=400)
+
+    try:
+        amount = Decimal(raw_amount)
+        if (
+            not amount.is_finite()
+            or amount < Decimal("1")
+            or amount > Decimal("70000")
+            or amount != amount.to_integral_value()
+        ):
+            raise InvalidOperation
+    except (InvalidOperation, TypeError, ValueError):
+        return JsonResponse(
+            {"detail": "Enter a whole-number amount from KES 1 to 70,000."},
+            status=400,
+        )
+
+    client = DarajaClient()
+    if not client.configured():
+        return JsonResponse(
+            {
+                "detail": (
+                    "Live Daraja STK is not configured yet. "
+                    "No payment request was sent."
+                ),
+                "configured": False,
+            },
+            status=503,
+        )
+
+    try:
+        response = client.initiate_stk_push(phone, amount)
+    except (DarajaConfigurationError, DarajaGatewayError) as exc:
+        return JsonResponse(
+            {"detail": str(exc), "configured": True},
+            status=502,
+        )
+
+    merchant_request_id = str(response.get("MerchantRequestID") or "").strip()
+    checkout_request_id = str(response.get("CheckoutRequestID") or "").strip()
+    if not checkout_request_id:
+        return JsonResponse(
+            {
+                "detail": (
+                    "Daraja did not accept the payment request. "
+                    "No transaction was created."
+                ),
+                "configured": True,
+            },
+            status=502,
+        )
+
+    transaction = DarajaTransaction.objects.create(
+        merchant_request_id=merchant_request_id,
+        checkout_request_id=checkout_request_id,
+        amount=amount,
+        phone_masked=mask_phone(phone),
+        status=DarajaTransaction.STATUS_PENDING,
+        response_code=str(response.get("ResponseCode") or "").strip(),
+        response_description=str(response.get("ResponseDescription") or "").strip(),
+        customer_message=str(response.get("CustomerMessage") or "").strip(),
+    )
+    return JsonResponse(
+        {
+            "public_id": str(transaction.public_id),
+            "status": transaction.status,
+            "customer_message": transaction.customer_message,
+            "configured": True,
+        },
+        status=202,
+    )
+
+
+@require_http_methods(["GET"])
+def daraja_status(request, public_id):
+    transaction = get_object_or_404(DarajaTransaction, public_id=public_id)
+    message = transaction.customer_message
+    if transaction.status == DarajaTransaction.STATUS_SUCCESS:
+        message = "Payment confirmed by the Daraja callback."
+    elif transaction.status == DarajaTransaction.STATUS_CANCELLED:
+        message = "The customer cancelled the payment request."
+    elif transaction.status == DarajaTransaction.STATUS_FAILED:
+        message = transaction.result_description or "The payment was not completed."
+    elif transaction.status == DarajaTransaction.STATUS_ERROR:
+        message = "Daraja reported an error for this request."
+    else:
+        message = "Waiting for the customer to confirm the payment."
+    return JsonResponse(
+        {
+            "public_id": str(transaction.public_id),
+            "status": transaction.status,
+            "message": message,
+            "mpesa_receipt": (
+                transaction.mpesa_receipt
+                if transaction.status == DarajaTransaction.STATUS_SUCCESS
+                else ""
+            ),
+        }
+    )
+
+
+@csrf_exempt
+@require_POST
+def daraja_callback(request, token):
+    expected = str(getattr(settings, "DARAJA_CALLBACK_TOKEN", "") or "").strip()
+    if not expected or not hmac.compare_digest(str(token), expected):
+        return JsonResponse({"detail": "Invalid callback."}, status=403)
+
+    try:
+        payload = json.loads(request.body.decode() or "{}")
+    except json.JSONDecodeError:
+        return JsonResponse({"detail": "Invalid callback payload."}, status=400)
+
+    callback = (
+        payload.get("Body", {}).get("stkCallback", {})
+        if isinstance(payload, dict)
+        else {}
+    )
+    if not isinstance(callback, dict):
+        callback = {}
+
+    merchant_request_id = str(callback.get("MerchantRequestID") or "").strip()
+    checkout_request_id = str(callback.get("CheckoutRequestID") or "").strip()
+    raw_result_code = callback.get("ResultCode")
+    result_code = (
+        ""
+        if raw_result_code is None
+        else str(raw_result_code).strip()
+    )
+    result_description = str(callback.get("ResultDesc") or "").strip()
+
+    transaction = None
+    if checkout_request_id:
+        transaction = DarajaTransaction.objects.filter(
+            checkout_request_id=checkout_request_id
+        ).first()
+    if transaction is None and merchant_request_id:
+        transaction = DarajaTransaction.objects.filter(
+            merchant_request_id=merchant_request_id
+        ).first()
+    if transaction is None:
+        return JsonResponse({"detail": "Unknown transaction."}, status=404)
+
+    transaction.result_code = result_code
+    transaction.result_description = result_description
+    transaction.callback_received_at = timezone.now()
+
+    if result_code == "0":
+        transaction.status = DarajaTransaction.STATUS_SUCCESS
+        metadata = callback.get("CallbackMetadata", {})
+        if isinstance(metadata, dict):
+            items = metadata.get("Item", [])
+            if isinstance(items, list):
+                for item in items:
+                    if not isinstance(item, dict):
+                        continue
+                    name = str(item.get("Name") or "")
+                    value = item.get("Value")
+                    if name == "MpesaReceiptNumber" and value is not None:
+                        transaction.mpesa_receipt = str(value).strip()[:100]
+    elif result_code == "1032":
+        transaction.status = DarajaTransaction.STATUS_CANCELLED
+    elif result_code:
+        transaction.status = DarajaTransaction.STATUS_FAILED
+    else:
+        transaction.status = DarajaTransaction.STATUS_ERROR
+        transaction.result_description = "Daraja callback did not include a result code."
+
+    transaction.save(
+        update_fields=[
+            "result_code",
+            "result_description",
+            "callback_received_at",
+            "status",
+            "mpesa_receipt",
+            "updated_at",
+        ]
+    )
+    return JsonResponse({"received": True})
 
 
 def about(request):

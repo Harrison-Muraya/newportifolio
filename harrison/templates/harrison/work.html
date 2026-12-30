@@ -7,19 +7,38 @@
 {% include 'partials/header.html' %}
 <main id="main">
 <section class="page-shell">
-  <h1 class="page-title">Case studies</h1>
+  <div class="catalogue-heading">
+    <div>
+      <p class="catalogue-kicker">Selected engineering work</p>
+      <h1 class="page-title">Project catalogue</h1>
+      <p class="page-lead">Explore the strongest case studies, then search the public repository catalogue.</p>
+    </div>
+    <p class="catalogue-count"><strong>{{ case_studies|length }}</strong><span>flagship studies</span></p>
+  </div>
 
-  <div class="work-filters" role="group" aria-label="Filter by technology">
-    <button type="button" class="work-filter active" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" class="work-filter" data-filter="Laravel" aria-pressed="false">Laravel</button>
-    <button type="button" class="work-filter" data-filter="Python" aria-pressed="false">Python</button>
-    <button type="button" class="work-filter" data-filter="FastAPI" aria-pressed="false">FastAPI</button>
-    <button type="button" class="work-filter" data-filter="Proxmox" aria-pressed="false">Proxmox</button>
+  <div class="catalogue-toolbar">
+    <label class="catalogue-search" for="project-search">
+      <span class="visually-hidden">Search projects</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M20.5 20.5l-5-5M17.5 10.5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <input id="project-search" type="search" placeholder="Search projects or technologies">
+    </label>
+    <div class="work-filters" role="group" aria-label="Filter by technology">
+      <button type="button" class="work-filter active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="work-filter" data-filter="Django" aria-pressed="false">Django</button>
+      <button type="button" class="work-filter" data-filter="FastAPI" aria-pressed="false">FastAPI</button>
+      <button type="button" class="work-filter" data-filter="Laravel" aria-pressed="false">Laravel</button>
+      <button type="button" class="work-filter" data-filter="Kotlin" aria-pressed="false">Mobile</button>
+      <button type="button" class="work-filter" data-filter="Proxmox" aria-pressed="false">Infrastructure</button>
+    </div>
   </div>
 
   <div class="work-grid">
     {% for study in case_studies %}
-    <article class="work-card" data-tags="{{ study.tags|join:',' }}">
+    <article class="work-card" data-tags="{{ study.tags|join:',' }}" data-category="{{ study.category|default:'Software' }}" data-search="{{ study.title }} {{ study.summary }} {{ study.tags|join:' ' }}">
+      <div class="work-card-topline">
+        <span class="status-badge">{{ study.status|default:"Source available" }}</span>
+        {% if study.featured %}<span class="featured-badge">Featured</span>{% endif %}
+      </div>
       <h2 class="proj-title"><a class="card-link" href="{% url 'work_detail' study.slug %}">{{ study.title }}</a></h2>
       <p class="proj-desc">{{ study.summary }}</p>
       {% include 'partials/system_line.html' with slug=study.slug %}
@@ -30,36 +49,146 @@
       </div>
       <p class="work-card-links">
         <a class="proj-link" href="{% url 'work_detail' study.slug %}" aria-label="Read the story: {{ study.title }}">Read the story</a>
-        {% if study.video %}
-        <a class="proj-link" href="{{ study.video }}" target="_blank" rel="noopener">{{ study.video_label|default:"Watch video" }}</a>
+        {% if study.url %}
+        <a class="proj-link" href="{{ study.url }}" target="_blank" rel="noopener">{{ study.url_label|default:"View live" }}</a>
+        {% elif study.repository_url %}
+        <a class="proj-link" href="{{ study.repository_url }}" target="_blank" rel="noopener">View source</a>
         {% endif %}
         <button type="button" class="proj-link proj-link-btn" data-ask-agent="Tell me about {{ study.title }}">Ask agent</button>
       </p>
     </article>
     {% endfor %}
   </div>
+  <p id="project-no-results" class="catalogue-empty" hidden>No projects match this search.</p>
+
+  <section class="repository-catalogue" aria-labelledby="repository-catalogue-title">
+    <div class="repository-heading">
+      <div>
+        <p class="catalogue-kicker">Public source catalogue</p>
+        <h2 id="repository-catalogue-title" class="section-title">{{ repository_count }} repositories</h2>
+      </div>
+      <p class="catalogue-note">Repository entries verify a public source exists. Detailed product claims are kept for source-reviewed case studies.</p>
+    </div>
+    <div class="repository-tools">
+      <label class="catalogue-search" for="repository-search">
+        <span class="visually-hidden">Search repositories</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M20.5 20.5l-5-5M17.5 10.5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="repository-search" type="search" placeholder="Search repository or language">
+      </label>
+      <label class="catalogue-select">
+        <span class="visually-hidden">Filter repositories</span>
+        <select id="repository-category">
+          <option value="all">All categories</option>
+          <option value="Backend & data">Backend &amp; data</option>
+          <option value="Web & mobile">Web &amp; mobile</option>
+          <option value="Mobile & desktop">Mobile &amp; desktop</option>
+          <option value="Desktop & enterprise">Desktop &amp; enterprise</option>
+          <option value="Systems & algorithms">Systems &amp; algorithms</option>
+          <option value="Data & research">Data &amp; research</option>
+          <option value="Web applications">Web applications</option>
+          <option value="Experimental & learning">Experimental &amp; learning</option>
+        </select>
+      </label>
+    </div>
+    <div class="repository-grid" id="repository-grid">
+      {% for repo in github_projects %}
+      <article class="repository-card" data-repository-card data-category="{{ repo.category }}" data-search="{{ repo.name }} {{ repo.description|default:'' }} {{ repo.technology }}">
+        <div class="repository-card-top">
+          <span>{{ repo.technology }}</span>
+          <span>{{ repo.status }}</span>
+        </div>
+        <h3><a href="{{ repo.repositoryUrl }}" target="_blank" rel="noopener">{{ repo.name }}</a></h3>
+        {% if repo.description %}
+        <p>{{ repo.description }}</p>
+        {% else %}
+        <p>Public source available for review. Detailed implementation status remains pending source verification.</p>
+        {% endif %}
+        <a class="proj-link" href="{{ repo.repositoryUrl }}" target="_blank" rel="noopener">Open repository</a>
+      </article>
+      {% endfor %}
+    </div>
+    <p id="repository-no-results" class="catalogue-empty" hidden>No repositories match this search.</p>
+    <div class="repository-actions">
+      <button type="button" id="repository-load-more" class="btn btn-outline">Load more</button>
+    </div>
+  </section>
 </section>
 </main>
 {% include 'partials/footer.html' %}
 <script>
-  document.querySelectorAll('.work-filter').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('.work-filter').forEach(function (other) {
-        other.classList.remove('active');
-        other.setAttribute('aria-pressed', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-pressed', 'true');
-      if (window.portfolioTrack) {
-        window.portfolioTrack('project_filter_changed', { filter: btn.getAttribute('data-filter') });
-      }
-      var filter = btn.getAttribute('data-filter');
-      document.querySelectorAll('.work-card').forEach(function (card) {
+  (function () {
+    var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.work-filter'));
+    var projectCards = Array.prototype.slice.call(document.querySelectorAll('.work-grid .work-card'));
+    var projectSearch = document.getElementById('project-search');
+    var noResults = document.getElementById('project-no-results');
+    var activeFilter = 'all';
+
+    function applyProjectFilters() {
+      var query = (projectSearch ? projectSearch.value : '').toLowerCase().trim();
+      var visible = 0;
+      projectCards.forEach(function (card) {
         var tags = card.getAttribute('data-tags') || '';
-        var show = filter === 'all' || tags.indexOf(filter) !== -1;
-        card.style.display = show ? '' : 'none';
+        var searchText = (card.getAttribute('data-search') || '').toLowerCase();
+        var technologyMatch = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
+        var searchMatch = !query || searchText.indexOf(query) !== -1;
+        var show = technologyMatch && searchMatch;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (noResults) noResults.hidden = visible !== 0;
+    }
+
+    filterButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        filterButtons.forEach(function (other) {
+          other.classList.remove('active');
+          other.setAttribute('aria-pressed', 'false');
+        });
+        button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
+        activeFilter = button.getAttribute('data-filter') || 'all';
+        if (window.portfolioTrack) {
+          window.portfolioTrack('project_filter_changed', { filter: activeFilter });
+        }
+        applyProjectFilters();
       });
     });
-  });
+    if (projectSearch) projectSearch.addEventListener('input', applyProjectFilters);
+
+    var repositoryCards = Array.prototype.slice.call(document.querySelectorAll('[data-repository-card]'));
+    var repositorySearch = document.getElementById('repository-search');
+    var repositoryCategory = document.getElementById('repository-category');
+    var repositoryNoResults = document.getElementById('repository-no-results');
+    var loadMore = document.getElementById('repository-load-more');
+    var visibleLimit = 12;
+
+    function applyRepositoryFilters() {
+      var query = (repositorySearch ? repositorySearch.value : '').toLowerCase().trim();
+      var category = repositoryCategory ? repositoryCategory.value : 'all';
+      var matching = [];
+      repositoryCards.forEach(function (card) {
+        var searchText = (card.getAttribute('data-search') || '').toLowerCase();
+        var cardCategory = card.getAttribute('data-category') || '';
+        var match = (!query || searchText.indexOf(query) !== -1) &&
+          (category === 'all' || cardCategory === category);
+        card.hidden = !match;
+        if (match) matching.push(card);
+      });
+      matching.forEach(function (card, index) {
+        card.hidden = index >= visibleLimit;
+      });
+      if (repositoryNoResults) repositoryNoResults.hidden = matching.length !== 0;
+      if (loadMore) loadMore.hidden = matching.length <= visibleLimit;
+    }
+
+    if (repositorySearch) repositorySearch.addEventListener('input', function () { visibleLimit = 12; applyRepositoryFilters(); });
+    if (repositoryCategory) repositoryCategory.addEventListener('change', function () { visibleLimit = 12; applyRepositoryFilters(); });
+    if (loadMore) loadMore.addEventListener('click', function () {
+      visibleLimit += 12;
+      applyRepositoryFilters();
+    });
+    applyProjectFilters();
+    applyRepositoryFilters();
+  })();
 </script>
 {% endblock %}

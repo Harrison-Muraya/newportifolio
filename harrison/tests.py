@@ -1,11 +1,16 @@
 import io
 import json
 import urllib.error
+import uuid
+from decimal import Decimal
 from email.message import Message
 from unittest.mock import MagicMock, patch
 
 from django.contrib.auth.models import User
 from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from .models import DarajaTransaction
 
 
 def case_study_slugs(case_studies):
@@ -35,6 +40,10 @@ class CaseStudyDataTests(TestCase):
                 "blockchain-app",
                 "api-platform",
                 "homeserver",
+                "alpha-loans",
+                "sunne",
+                "ip-camera-nvr",
+                "streaming-video",
             ],
         )
 
@@ -54,6 +63,9 @@ class PublicPageContractTests(TestCase):
         self.assertContains(response, "Blockchain Web Application")
         self.assertContains(response, "API Platform")
         self.assertContains(response, "Homeserver")
+        self.assertContains(response, "Alpha Loans")
+        self.assertContains(response, "Public source catalogue")
+        self.assertContains(response, "104 repositories")
 
     def test_harrison_agent_detail(self):
         response = self.client.get("/work/harrison-agent/")
@@ -124,6 +136,9 @@ class PublicPageContractTests(TestCase):
         self.assertContains(home, 'id="hm-fab"')
         self.assertContains(home, "agent-widget.js")
         self.assertContains(home, "AGENT_CHAT_URL")
+        self.assertContains(home, 'window.AGENT_CHAT_URL = "";')
+        self.assertNotContains(home, "supervisors-moral-dive")
+        self.assertNotContains(home, "trycloudflare.com")
         self.assertContains(chat, 'id="agent-form"')
         self.assertContains(chat, "Chat")
 
@@ -146,6 +161,7 @@ class PublicPageContractTests(TestCase):
         self.assertEqual(body["agent"], "instant")
         self.assertIn("Harrison", body["reply"])
 
+    @override_settings(AGENT_CHAT_URL="https://agent.example/chat")
     def test_agent_returns_the_bot_reply(self):
         payload = json.dumps({"reply": "HostPro uses Django, Docker, and Proxmox."}).encode()
         remote = MagicMock()
@@ -154,7 +170,7 @@ class PublicPageContractTests(TestCase):
         with patch("urllib.request.urlopen", return_value=remote) as opener:
             response = self.client.post(
                 "/chat/send/",
-                data=json.dumps({"message": "What stack powers HostPro?", "history": []}),
+                data=json.dumps({"message": "Explain a database migration strategy.", "history": []}),
                 content_type="application/json",
             )
         self.assertEqual(response.status_code, 200)
@@ -307,3 +323,120 @@ class TrainingInboxTests(TestCase):
         response = self.client.get("/chat/")
         self.assertNotContains(response, "Training inbox")
         self.assertNotContains(response, "reward")
+
+
+@override_settings(
+    DARAJA_CONSUMER_KEY="",
+    DARAJA_CONSUMER_SECRET="",
+    DARAJA_SHORT_CODE="",
+    DARAJA_PASSKEY="",
+    DARAJA_CALLBACK_BASE_URL="",
+    DARAJA_CALLBACK_TOKEN="",
+)
+class DarajaPaymentTests(TestCase):
+    def test_unconfigured_stk_request_is_rejected_without_sending_a_payment(self):
+        response = self.client.post(
+            reverse("daraja_stk_push"),
+            data=json.dumps({"phone": "254712345678", "amount": 100}),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 503)
+        body = response.json()
+        self.assertFalse(body["configured"])
+        self.assertIn("No payment request was sent", body["detail"])
+        self.assertEqual(DarajaTransaction.objects.count(), 0)
+
+    def test_invalid_phone_is_rejected(self):
+        response = self.client.post(
+            reverse("daraja_stk_push"),
+            data=json.dumps({"phone": "123", "amount": 100}),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Kenyan Safaricom", response.json()["detail"])
+
+    @override_settings(DARAJA_CALLBACK_TOKEN="test-callback-token")
+    def test_success_callback_updates_status_and_public_status(self):
+        transaction = DarajaTransaction.objects.create(
+            public_id=uuid.uuid4(),
+            merchant_request_id="Merchant-1",
+            checkout_request_id="Checkout-1",
+            amount=Decimal("100"),
+            phone_masked="2547***678",
+            status=DarajaTransaction.STATUS_PENDING,
+        )
+        callback = {
+            "Body": {
+                "stkCallback": {
+                    "MerchantRequestID": "Merchant-1",
+                    "CheckoutRequestID": "Checkout-1",
+                    "ResultCode": 0,
+                    "ResultDesc": "The service request is processed successfully.",
+                    "CallbackMetadata": {
+                        "Item": [
+                            {"Name": "Amount", "Value": 100},
+                            {"Name": "MpesaReceiptNumber", "Value": "TST123456"},
+                        ]
+                    },
+                }
+            }
+        }
+        response = self.client.post(
+            reverse("daraja_callback", kwargs={"token": "test-callback-token"}),
+            data=json.dumps(callback),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 200)
+        transaction.refresh_from_db()
+        self.assertEqual(transaction.status, DarajaTransaction.STATUS_SUCCESS)
+        self.assertEqual(transaction.mpesa_receipt, "TST123456")
+        self.assertIsNotNone(transaction.callback_received_at)
+
+        status_response = self.client.get(
+            reverse("daraja_status", kwargs={"public_id": transaction.public_id})
+        )
+        self.assertEqual(status_response.status_code, 200)
+        self.assertEqual(status_response.json()["status"], "success")
+        self.assertEqual(status_response.json()["mpesa_receipt"], "TST123456")
+
+    @override_settings(DARAJA_CALLBACK_TOKEN="test-callback-token")
+    def test_wrong_callback_token_is_rejected_without_status_change(self):
+        transaction = DarajaTransaction.objects.create(
+            public_id=uuid.uuid4(),
+            merchant_request_id="Merchant-2",
+            checkout_request_id="Checkout-2",
+            amount=Decimal("100"),
+            phone_masked="2547***678",
+            status=DarajaTransaction.STATUS_PENDING,
+        )
+        response = self.client.post(
+            reverse("daraja_callback", kwargs={"token": "wrong-token"}),
+            data=json.dumps({
+                "Body": {
+                    "stkCallback": {
+                        "MerchantRequestID": "Merchant-2",
+                        "CheckoutRequestID": "Checkout-2",
+                        "ResultCode": 0,
+                        "ResultDesc": "Processed",
+                    }
+                }
+            }),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 403)
+        transaction.refresh_from_db()
+        self.assertEqual(transaction.status, DarajaTransaction.STATUS_PENDING)
+
+
+class ProjectKnowledgeTests(TestCase):
+    def test_project_knowledge_answers_alpha_loans(self):
+        response = self.client.post(
+            "/chat/send/",
+            data=json.dumps({"message": "What does Alpha-Loans do?"}),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["agent"], "instant")
+        self.assertIn("loan-book", body["reply"])
+        self.assertIn("Django", body["reply"])

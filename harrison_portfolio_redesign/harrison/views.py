@@ -68,10 +68,9 @@ def lab(request):
 AGENT_CHAT_URL = getattr(
     settings,
     "AGENT_CHAT_URL",
-    os.environ.get(
-        "AGENT_CHAT_URL",
-        "https://supervisors-moral-dive-program.trycloudflare.com/chat",
-    ),
+    os.environ.get("AGENT_CHAT_URL", "").strip() or
+    ("http://127.0.0.1:2020/chat" if getattr(settings, "DEBUG", True)
+     else "http://197.248.201.233:2020/chat"),
 )
 
 INSTANT_FAQ = (
