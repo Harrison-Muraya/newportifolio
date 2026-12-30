@@ -1,0 +1,24 @@
+{% extends 'harrison/base.html' %}
+{% load static %}
+
+{% block title %}About — Harrison Muraya{% endblock %}
+
+{% block content %}
+{% include 'partials/header.html' %}
+<main id="main">
+  {% include 'partials/about.html' %}
+  <nav class="page-jump" aria-label="On this page">
+    <div>
+      <a href="#experience">Experience</a>
+      <a href="#training">Training</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact" data-track="contact_clicked">Contact</a>
+    </div>
+  </nav>
+  {% include 'partials/experience.html' %}
+  {% include 'partials/education.html' %}
+  {% include 'partials/gallery.html' %}
+  {% include 'partials/contact.html' %}
+</main>
+{% include 'partials/footer.html' %}
+{% endblock %}

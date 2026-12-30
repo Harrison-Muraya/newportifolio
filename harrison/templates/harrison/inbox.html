@@ -5,11 +5,11 @@
 {% block nav_inbox %}active{% endblock %}
 
 {% block topbar_actions %}
-  <span style="font-size:0.8125rem;color:var(--dash-muted);">
+  <span class="muted">
     {% if unread_count %}
-      <strong style="color:var(--dash-accent);">{{ unread_count }}</strong> unread
+      <strong>{{ unread_count }}</strong> unread
     {% else %}
-      All caught up ✓
+      All caught up
     {% endif %}
   </span>
 {% endblock %}
@@ -17,29 +17,25 @@
 {% block content %}
 
   <!-- Filter tabs -->
-  <div style="display:flex;gap:0.5rem;margin-bottom:1.5rem;">
-    <a href="?filter=all" class="action-btn {% if filter_type == 'all' %}action-btn-view{% endif %}"
-       style="{% if filter_type != 'all' %}background:white;color:var(--dash-muted);border-color:var(--dash-border);{% endif %}">
+  <nav class="dash-tabs" aria-label="Filter messages">
+    <a href="?filter=all" class="action-btn {% if filter_type == 'all' %}action-btn-view{% endif %}"{% if filter_type == 'all' %} aria-current="page"{% endif %}>
       All
     </a>
-    <a href="?filter=unread" class="action-btn {% if filter_type == 'unread' %}action-btn-view{% endif %}"
-       style="{% if filter_type != 'unread' %}background:white;color:var(--dash-muted);border-color:var(--dash-border);{% endif %}">
+    <a href="?filter=unread" class="action-btn {% if filter_type == 'unread' %}action-btn-view{% endif %}"{% if filter_type == 'unread' %} aria-current="page"{% endif %}>
       Unread
     </a>
-    <a href="?filter=read" class="action-btn {% if filter_type == 'read' %}action-btn-view{% endif %}"
-       style="{% if filter_type != 'read' %}background:white;color:var(--dash-muted);border-color:var(--dash-border);{% endif %}">
+    <a href="?filter=read" class="action-btn {% if filter_type == 'read' %}action-btn-view{% endif %}"{% if filter_type == 'read' %} aria-current="page"{% endif %}>
       Read
     </a>
-  </div>
+  </nav>
 
   <div class="dash-table-wrap">
     {% if messages_list %}
     <table>
       <thead>
         <tr>
-          <th style="width:2.5rem;"></th>
+          <th><span class="visually-hidden">Initial</span></th>
           <th>From</th>
-          <th>Email</th>
           <th>Message</th>
           <th>Date</th>
           <th>Status</th>
@@ -48,33 +44,28 @@
       </thead>
       <tbody>
         {% for msg in messages_list %}
-        <tr style="cursor:pointer;" id="msg-row-{{ msg.id }}">
+        <tr class="row-link inbox-row" id="msg-row-{{ msg.id }}">
           <!-- Avatar -->
           <td onclick="window.location='{% url 'message_detail' msg.id %}'">
-            <div style="width:2rem;height:2rem;border-radius:50%;background:{% if msg.is_read %}#e5e7eb{% else %}var(--dash-ink){% endif %};color:{% if msg.is_read %}var(--dash-muted){% else %}white{% endif %};display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;">
+            <div class="cell-avatar" aria-hidden="true">
               {{ msg.display_name|first|upper }}
             </div>
           </td>
           <!-- From -->
-          <td onclick="window.location='{% url 'message_detail' msg.id %}'" style="{% if not msg.is_read %}font-weight:700;color:var(--dash-ink);{% endif %}">
-            {{ msg.display_name }}
-          </td>
-          <!-- Email -->
-          <td onclick="window.location='{% url 'message_detail' msg.id %}'" style="font-size:0.8125rem;color:var(--dash-muted);">
+          <td class="cell-grow" onclick="window.location='{% url 'message_detail' msg.id %}'">
+            <a class="cell-title" href="{% url 'message_detail' msg.id %}">{{ msg.display_name }}</a>
             {% if msg.display_email != 'No email provided' %}
-              {{ msg.display_email }}
-            {% else %}
-              <span style="color:#ccc;">—</span>
+            <div class="cell-sub">{{ msg.display_email }}</div>
             {% endif %}
           </td>
           <!-- Preview -->
-          <td onclick="window.location='{% url 'message_detail' msg.id %}'" style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dash-muted);font-size:0.875rem;">
+          <td class="cell-clip cell-wide" onclick="window.location='{% url 'message_detail' msg.id %}'">
             {{ msg.message|truncatechars:80 }}
           </td>
           <!-- Date -->
-          <td onclick="window.location='{% url 'message_detail' msg.id %}'" style="font-size:0.8125rem;color:var(--dash-muted);white-space:nowrap;">
+          <td class="cell-date" onclick="window.location='{% url 'message_detail' msg.id %}'">
             {{ msg.sent_at|date:"M d, Y" }}<br>
-            <span style="font-size:0.75rem;">{{ msg.sent_at|time:"g:i A" }}</span>
+            <span class="cell-sub">{{ msg.sent_at|time:"g:i A" }}</span>
           </td>
           <!-- Status -->
           <td onclick="window.location='{% url 'message_detail' msg.id %}'">
@@ -85,17 +76,16 @@
             {% endif %}
           </td>
           <!-- Actions -->
-          <td>
-            <div style="display:flex;gap:0.4rem;">
+          <td class="cell-wide">
+            <div class="cell-actions">
               <a href="{% url 'message_detail' msg.id %}" class="action-btn action-btn-view">View</a>
-              <button class="action-btn" 
+              <button type="button" class="action-btn"
                       id="toggle-btn-{{ msg.id }}"
-                      style="background:#f5f5f5;color:var(--dash-muted);border-color:#ddd;"
                       onclick="toggleRead({{ msg.id }})"
                       title="Toggle read status">
                 {% if msg.is_read %}Unread{% else %}Read{% endif %}
               </button>
-              <button class="action-btn action-btn-delete" onclick="confirmDelete({{ msg.id }}, '{{ msg.display_name|escapejs }}')">Del</button>
+              <button type="button" class="action-btn action-btn-delete" onclick="confirmDelete({{ msg.id }}, '{{ msg.display_name|escapejs }}')">Delete</button>
             </div>
           </td>
         </tr>

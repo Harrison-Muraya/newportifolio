@@ -1,10 +1,20 @@
 <section id="chat" class="page-shell agent-chat">
-  <span class="section-label">Chat</span>
-  <h2 class="section-title">Ask Harrison</h2>
-  <p class="agent-intro">Questions about his work go to his agent. Common asks answer instantly; the rest stream as they generate.</p>
+  <div>
+    {% if request.resolver_match.url_name == 'agent_chat' %}
+    <h1 class="page-title">Ask Harrison</h1>
+    {% else %}
+    <h2 class="section-title">Ask Harrison</h2>
+    {% endif %}
+    <p class="agent-intro">Questions about his work go to his agent. Common asks answer instantly; the rest stream as they generate.</p>
+    <div class="agent-prompts" role="group" aria-label="Suggested questions">
+      <button type="button" class="agent-prompt" data-agent-prompt="What have you built?">What have you built?</button>
+      <button type="button" class="agent-prompt" data-agent-prompt="Where do you work?">Where do you work?</button>
+      <button type="button" class="agent-prompt" data-agent-prompt="How do I contact you?">How do I contact you?</button>
+    </div>
+  </div>
 
   <div class="agent-panel">
-    <div id="agent-log" class="agent-log" aria-live="polite">
+    <div id="agent-log" class="agent-log" aria-live="polite" tabindex="0" aria-label="Conversation">
       <p class="agent-bubble agent-bubble-bot">Ask about a project, a job, or how to get in touch.</p>
     </div>
     <form id="agent-form" class="agent-form">
@@ -16,3 +26,14 @@
     <p id="agent-status" class="agent-status" role="status"></p>
   </div>
 </section>
+<script>
+  /* Suggested questions go through the same form that agent-chat.js handles. */
+  document.querySelectorAll('[data-agent-prompt]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var input = document.getElementById('agent-message');
+      if (!input || input.disabled) return;
+      input.value = button.getAttribute('data-agent-prompt');
+      document.getElementById('agent-form').requestSubmit();
+    });
+  });
+</script>

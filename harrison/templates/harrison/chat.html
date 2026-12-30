@@ -1,7 +1,11 @@
 {% extends 'harrison/base.html' %}
 
+{% block title %}Ask Harrison — Harrison Muraya{% endblock %}
+
 {% block content %}
   {% include 'partials/header.html' %}
-  {% include 'partials/agent_chat.html' %}
+  <main id="main" class="is-chat-page">
+    {% include 'partials/agent_chat.html' %}
+  </main>
   {% include 'partials/footer.html' %}
 {% endblock %}

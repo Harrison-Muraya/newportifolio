@@ -1,0 +1,171 @@
+{% load static %}
+<section id="gallery" class="section-reveal">
+  <div class="gallery-inner">
+    <div class="section-head"><h2 class="section-title">My Work</h2></div>
+
+    <div class="gallery-toolbar">
+      <div class="gallery-filters">
+        <button type="button" class="gallery-filter active" data-filter="all">All</button>
+        <button type="button" class="gallery-filter" data-filter="projects">Projects</button>
+        <button type="button" class="gallery-filter" data-filter="workspace">Workspace</button>
+        <button type="button" class="gallery-filter" data-filter="team">Team &amp; Events</button>
+      </div>
+      {% if request.user.is_superuser %}
+      <button type="button" onclick="openUploadModal()" class="btn-upload-gallery">
+        <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        Upload Image
+      </button>
+      {% endif %}
+    </div>
+
+    <div id="galleryGrid" class="gallery-grid">
+
+      {% if gallery_images %}
+
+        {% for img in gallery_images %}
+          <div class="gallery-item"
+               data-category="{{ img.category }}"
+               data-id="{{ img.id }}"
+               role="button" tabindex="0" aria-label="Open {{ img.title }}"
+               onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }"
+               onclick="openViewer({{ img.id }})">
+            <img src="{{ img.image.url }}" alt="{{ img.title }}" loading="lazy">
+            <div class="gallery-overlay">
+              <div>
+                <div class="gallery-overlay-title">{{ img.title }}</div>
+                <div class="gallery-overlay-meta">
+                  <span><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4l-7.7-7.7a4.5 4.5 0 016.4-6.4L12 7.6l1.3-1.3a4.5 4.5 0 016.4 6.4z"/></svg>{{ img.like_count }}<span class="visually-hidden"> likes</span></span>
+                  <span><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 011 1v11a1 1 0 01-1 1h-8l-5 4v-4H4a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>{{ img.comment_count }}<span class="visually-hidden"> comments</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+
+      {% else %}
+
+        <div class="gallery-item" data-category="projects" data-id="placeholder">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=450&fit=crop" alt="Web Development" loading="lazy">
+          <div class="gallery-overlay"><div><div class="gallery-overlay-title">Web Development</div></div></div>
+        </div>
+        <div class="gallery-item" data-category="workspace" data-id="placeholder">
+          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=700&fit=crop" alt="Dev Setup" loading="lazy">
+          <div class="gallery-overlay"><div><div class="gallery-overlay-title">Dev Setup</div></div></div>
+        </div>
+        <div class="gallery-item" data-category="projects" data-id="placeholder">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop" alt="Backend Work" loading="lazy">
+          <div class="gallery-overlay"><div><div class="gallery-overlay-title">Backend Development</div></div></div>
+        </div>
+        <div class="gallery-item" data-category="team" data-id="placeholder">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=450&fit=crop" alt="Team" loading="lazy">
+          <div class="gallery-overlay"><div><div class="gallery-overlay-title">Team Work</div></div></div>
+        </div>
+        <div class="gallery-item" data-category="workspace" data-id="placeholder">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&h=500&fit=crop" alt="Coding" loading="lazy">
+          <div class="gallery-overlay"><div><div class="gallery-overlay-title">Coding Session</div></div></div>
+        </div>
+
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ UPLOAD MODAL (Admin only) ============ -->
+{% if request.user.is_superuser %}
+<div id="uploadModal" role="dialog" aria-modal="true" aria-label="Upload image">
+  <div class="modal-card">
+    <div class="modal-title">Upload Image</div>
+    <form id="uploadForm" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label class="form-label" for="uploadTitle">Title</label>
+        <input name="title" id="uploadTitle" type="text" required placeholder="Image title" class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="uploadDesc">Description</label>
+        <textarea name="description" id="uploadDesc" rows="2" placeholder="Brief description..." class="form-textarea"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="uploadCategory">Category</label>
+        <select name="category" id="uploadCategory" class="form-input">
+          <option value="projects">Projects</option>
+          <option value="workspace">Workspace</option>
+          <option value="team">Team &amp; Events</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Image File</label>
+        <div class="dropzone" id="dropZone">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <p id="dropText">Drop image here or <span>click to browse</span></p>
+          <input type="file" name="image" id="imageInput" accept="image/*" style="display:none" required>
+        </div>
+      </div>
+
+      <div class="modal-btns">
+        <button type="button" onclick="closeUploadModal()" class="btn-cancel">Cancel</button>
+        <button type="submit" class="btn-upload">Upload</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<!-- ============ IMAGE VIEWER MODAL ============ -->
+<div id="imageViewer" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button type="button" class="viewer-close" onclick="closeViewer()" aria-label="Close">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+
+  <div class="viewer-main">
+    <button type="button" class="viewer-nav prev" onclick="navigateViewer(-1)" aria-label="Previous">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <img id="viewerImage" src="" alt="" class="viewer-image">
+    <button type="button" class="viewer-nav next" onclick="navigateViewer(1)" aria-label="Next">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <div class="viewer-sidebar">
+    <div class="viewer-info">
+      <div id="viewerTitle"></div>
+      <div id="viewerDesc"></div>
+    </div>
+
+    <div class="viewer-actions">
+      {% if request.user.is_authenticated %}
+      <button type="button" id="likeBtn" aria-label="Like this image" onclick="toggleLike()" data-id="">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <span id="likeCount">0</span>
+      </button>
+      {% else %}
+      <a href="{% url 'login' %}?next={% url 'about' %}">
+        Sign in to like
+      </a>
+      {% endif %}
+    </div>
+
+    <div class="viewer-comments" id="commentsList">
+      <p class="no-comments-msg">Loading…</p>
+    </div>
+
+    {% if request.user.is_authenticated %}
+    <div class="viewer-comment-form">
+      <input id="commentInput" type="text" aria-label="Add a comment" placeholder="Add a comment…" autocomplete="off">
+      <button type="button" class="btn-post" onclick="submitComment()">Post</button>
+    </div>
+    {% else %}
+    <div class="viewer-login-prompt">
+      <a href="{% url 'login' %}?next={% url 'about' %}">Sign in to comment</a>
+    </div>
+    {% endif %}
+  </div>
+</div>

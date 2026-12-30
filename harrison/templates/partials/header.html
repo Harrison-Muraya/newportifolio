@@ -1,23 +1,27 @@
 {% load static %}
-<nav id="navbar">
+<nav id="navbar" aria-label="Main">
   <div class="nav-inner">
-    <a href="{% url 'home' %}" class="nav-logo">H<span>M</span></a>
+    <a href="{% url 'home' %}" class="nav-logo" aria-label="Harrison Muraya, home">H<span>M</span></a>
 
     <ul class="nav-links">
-      <li><a href="{% url 'home' %}" class="nav-link{% if request.resolver_match.url_name == 'home' %} is-active{% endif %}" data-i18n="nav_home">Home</a></li>
-      <li><a href="{% url 'work' %}" class="nav-link{% if request.resolver_match.url_name == 'work' or request.resolver_match.url_name == 'work_detail' %} is-active{% endif %}" data-i18n="nav_work">Work</a></li>
-      <li><a href="{% url 'lab' %}" class="nav-link{% if request.resolver_match.url_name == 'lab' %} is-active{% endif %}" data-i18n="nav_lab">Lab</a></li>
-      <li><a href="{% url 'agent_chat' %}" class="nav-link{% if request.resolver_match.url_name == 'agent_chat' %} is-active{% endif %}" data-i18n="nav_chat">Chat</a></li>
-      <li><a href="{% url 'about' %}" class="nav-link{% if request.resolver_match.url_name == 'about' %} is-active{% endif %}" data-i18n="nav_about">About</a></li>
+      <li><a href="{% url 'home' %}" class="nav-link{% if request.resolver_match.url_name == 'home' %} is-active{% endif %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %} data-i18n="nav_home">Home</a></li>
+      <li><a href="{% url 'work' %}" class="nav-link{% if request.resolver_match.url_name == 'work' or request.resolver_match.url_name == 'work_detail' %} is-active{% endif %}"{% if request.resolver_match.url_name == 'work' %} aria-current="page"{% endif %} data-i18n="nav_work">Work</a></li>
+      <li><a href="{% url 'lab' %}" class="nav-link{% if request.resolver_match.url_name == 'lab' %} is-active{% endif %}"{% if request.resolver_match.url_name == 'lab' %} aria-current="page"{% endif %} data-i18n="nav_lab">Lab</a></li>
+      <li><a href="{% url 'agent_chat' %}" class="nav-link{% if request.resolver_match.url_name == 'agent_chat' %} is-active{% endif %}"{% if request.resolver_match.url_name == 'agent_chat' %} aria-current="page"{% endif %} data-i18n="nav_chat">Chat</a></li>
+      <li><a href="{% url 'about' %}" class="nav-link{% if request.resolver_match.url_name == 'about' %} is-active{% endif %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %} data-i18n="nav_about">About</a></li>
     </ul>
 
     <div class="nav-actions">
       <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" class="nav-tool lang-btn" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" class="nav-tool lang-btn" data-lang="sw" aria-pressed="false">SW</button>
+        <button type="button" class="nav-tool lang-btn" data-lang="en" aria-pressed="true" title="English">EN</button>
+        <button type="button" class="nav-tool lang-btn" data-lang="sw" aria-pressed="false" title="Kiswahili">SW</button>
       </div>
-      <button type="button" class="nav-tool" id="palette-open" aria-keyshortcuts="Control+K Meta+K">Search <kbd>Ctrl K</kbd></button>
-      <button class="hamburger" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+      <button type="button" class="nav-tool" id="palette-open" aria-keyshortcuts="Control+K Meta+K">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2.25" d="M20.5 20.5l-5-5M17.5 10.5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        Search <kbd>Ctrl K</kbd>
+      </button>
+      <a href="{% url 'about' %}#contact" class="nav-contact" data-track="contact_clicked">Contact</a>
+      <button type="button" class="hamburger" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -30,16 +34,9 @@
   <a href="{% url 'lab' %}" class="nav-link{% if request.resolver_match.url_name == 'lab' %} is-active{% endif %}" data-i18n="nav_lab">Lab</a>
   <a href="{% url 'agent_chat' %}" class="nav-link{% if request.resolver_match.url_name == 'agent_chat' %} is-active{% endif %}" data-i18n="nav_chat">Chat</a>
   <a href="{% url 'about' %}" class="nav-link{% if request.resolver_match.url_name == 'about' %} is-active{% endif %}" data-i18n="nav_about">About</a>
-  <a href="{% url 'about' %}#contact">Contact</a>
+  <a href="{% url 'about' %}#contact" class="nav-link" data-track="contact_clicked">Contact</a>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" class="nav-tool lang-btn" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="nav-tool lang-btn" data-lang="sw" aria-pressed="false">SW</button>
+  </div>
 </div>
-
-<style>
-  #mobileMenu a.nav-link.is-active { color: var(--ink); font-weight: 700; }
-  .work-card .proj-title a { color: inherit; text-decoration: none; }
-  .work-card .proj-title a:hover { color: var(--accent); }
-  .featured-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.75rem; }
-  .work-filters { margin: 1.75rem 0; }
-  .lang-switch { display: inline-flex; gap: 0.15rem; }
-  .lang-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
-  .lead-links .text-link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
-</style>

@@ -1,0 +1,67 @@
+{% load static %}
+<section id="about" class="section-reveal">
+  <div class="about-inner">
+    <h1 class="page-title">Who I Am</h1>
+
+    <div>
+      <div class="about-text">
+        <p>
+          Full stack developer with 2+ years building and maintaining production Django applications,
+          from REST APIs through to React frontends.
+        </p>
+        <p>
+          I also ship with <strong>Laravel</strong>, <strong>Flask</strong>, and <strong>FastAPI</strong>,
+          and I integrate PayPal, Chpter, and M-Pesa for payments and payouts.
+        </p>
+      </div>
+
+      <div class="about-stats-row">
+        <div class="stat-card">
+          <div class="stat-card-num">2+</div>
+          <div class="stat-card-label">Years</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-num">7</div>
+          <div class="stat-card-label">Projects</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-num">3</div>
+          <div class="stat-card-label">APIs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-section">
+      <h2>Technical Skills</h2>
+
+      {% if skill_groups %}
+      <div class="skill-groups">
+        {% for group in skill_groups %}
+        <article class="skill-group">
+          <h3>{{ group.name }}</h3>
+          <div class="skill-pills">
+            {% for item in group.items %}
+            <span class="skill-pill">{{ item }}</span>
+            {% endfor %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      {% for skill, pct in skills %}
+      <div class="skill-item">
+        <div class="skill-header">
+          <span class="skill-name">{{ skill }}</span>
+          <span class="skill-pct">{{ pct }}%</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-bar" style="width: {{ pct }}%;"></div>
+        </div>
+      </div>
+      {% empty %}
+      <p>No skills available at the moment.</p>
+      {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>

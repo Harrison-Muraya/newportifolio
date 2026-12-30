@@ -1,0 +1,27 @@
+{% load static %}
+<section id="hero">
+  <svg class="hero-lines" viewBox="0 0 1440 800" aria-hidden="true">
+    <path class="line-deep" d="M-1600 712 H560 L780 492 V-400"/>
+    <path class="line-deep" d="M-1600 752 H577 L820 509 V-400"/>
+    <path class="line-gold" pathLength="1" d="M-1600 672 H543 L1035 180 H3040"/>
+    <circle cx="1310" cy="180" r="13"/>
+  </svg>
+  <div class="studio">
+    <div class="studio-copy">
+      <p class="hero-eyebrow" data-i18n="hero_eyebrow">Nairobi · software developer</p>
+      <h1 class="hero-name">Harrison<br>Muraya</h1>
+      <p class="lede" data-i18n="hero_lede">
+        Fullstack in Nairobi — payments, APIs, and VPS. Ask the agent anything about the work.
+      </p>
+      <p class="lead-links">
+        <a href="{% url 'work' %}" class="btn-hero-primary" data-track="project_opened" data-i18n="hero_work">Explore projects</a>
+        <button type="button" class="btn-hero-secondary" data-open-agent data-i18n="hero_ask">Ask Harrison</button>
+      </p>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-frame">
+        <img src="{% static 'harrison/images/harrison-portrait.webp' %}" width="1100" height="1171" alt="Harrison Muraya in a graduation cap and gown" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+</section>

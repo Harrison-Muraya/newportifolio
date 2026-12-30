@@ -1,13 +1,9 @@
 {% load static %}
 <section id="contact" class="section-reveal">
-  <div style="max-width:1200px;margin:0 auto;">
-    <span class="section-label">Contact</span>
-    <h2 class="section-title">Let's Connect</h2>
-  </div>
-
-  <div class="contact-inner" style="margin-top:3rem;">
+  <div class="contact-inner">
     <!-- Info side -->
     <div class="contact-info">
+      <h2 class="section-title">Let's Connect</h2>
       <p>
         Open to discussing new projects, creative ideas, or opportunities.
         Whether you have a project in mind or just want to say hi — my inbox is always open.
@@ -34,7 +30,7 @@
           </div>
         </a>
 
-        <div class="contact-link" style="cursor:default;">
+        <div class="contact-link">
           <div class="contact-icon">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           </div>
@@ -46,14 +42,14 @@
       </div>
 
       <div class="contact-socials">
-        <a href="https://github.com/Harrison-Muraya" target="_blank" class="contact-social">GitHub</a>
-        <a href="https://www.linkedin.com/in/muraya-harrison" target="_blank" class="contact-social">LinkedIn</a>
+        <a href="https://github.com/Harrison-Muraya" target="_blank" rel="noopener" class="btn btn-outline contact-social">GitHub</a>
+        <a href="https://www.linkedin.com/in/muraya-harrison" target="_blank" rel="noopener" class="btn btn-outline contact-social">LinkedIn</a>
       </div>
     </div>
 
     <!-- Form side -->
     <div class="contact-form-card">
-      <div class="form-title">Send a Message</div>
+      <h3 class="form-title">Send a Message</h3>
 
       {% if request.user.is_authenticated %}
       <div class="user-badge">
@@ -66,26 +62,26 @@
       {% else %}
       <div class="form-row form-group">
         <div>
-          <label class="form-label" for="guestName">Name <span style="color:var(--ink-faint);font-weight:400;">(optional)</span></label>
-          <input id="guestName" type="text" placeholder="Your name" class="form-input">
+          <label class="form-label" for="guestName">Name <span class="optional">(optional)</span></label>
+          <input id="guestName" type="text" autocomplete="name" placeholder="Your name" class="form-input">
         </div>
         <div>
           <label class="form-label" for="guestEmail">Email for reply</label>
-          <input id="guestEmail" type="email" placeholder="you@example.com" class="form-input">
+          <input id="guestEmail" type="email" autocomplete="email" placeholder="you@example.com" class="form-input">
         </div>
       </div>
-      <p style="font-size:0.8125rem;color:var(--ink-faint);margin-bottom:1rem;">
-        Or <a href="/login/" style="color:var(--accent);font-weight:600;">sign in</a> for faster replies.
+      <p class="form-note">
+        Or <a href="{% url 'login' %}">sign in</a> for faster replies.
       </p>
       {% endif %}
 
       <div class="form-group">
-        <label class="form-label" for="messageText">Message <span style="color:var(--accent);">*</span></label>
+        <label class="form-label" for="messageText">Message <span class="required" aria-hidden="true">*</span></label>
         <textarea id="messageText" class="form-textarea" rows="5" placeholder="Tell me about your project or just say hello..."></textarea>
       </div>
 
-      <button onclick="submitMessage()" id="sendBtn" class="btn-submit">Send Message</button>
-      <p id="msgStatus"></p>
+      <button type="button" onclick="submitMessage()" id="sendBtn" class="btn-submit">Send Message</button>
+      <p id="msgStatus" role="status"></p>
     </div>
   </div>
 </section>

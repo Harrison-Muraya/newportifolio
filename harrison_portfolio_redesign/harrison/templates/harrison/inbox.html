@@ -1,0 +1,149 @@
+{% extends 'harrison/dashboard_base.html' %}
+
+{% block page_title %}Messages Inbox{% endblock %}
+{% block topbar_title %}Messages Inbox{% endblock %}
+{% block nav_inbox %}active{% endblock %}
+
+{% block topbar_actions %}
+  <span class="muted">
+    {% if unread_count %}
+      <strong>{{ unread_count }}</strong> unread
+    {% else %}
+      All caught up
+    {% endif %}
+  </span>
+{% endblock %}
+
+{% block content %}
+
+  <!-- Filter tabs -->
+  <nav class="dash-tabs" aria-label="Filter messages">
+    <a href="?filter=all" class="action-btn {% if filter_type == 'all' %}action-btn-view{% endif %}"{% if filter_type == 'all' %} aria-current="page"{% endif %}>
+      All
+    </a>
+    <a href="?filter=unread" class="action-btn {% if filter_type == 'unread' %}action-btn-view{% endif %}"{% if filter_type == 'unread' %} aria-current="page"{% endif %}>
+      Unread
+    </a>
+    <a href="?filter=read" class="action-btn {% if filter_type == 'read' %}action-btn-view{% endif %}"{% if filter_type == 'read' %} aria-current="page"{% endif %}>
+      Read
+    </a>
+  </nav>
+
+  <div class="dash-table-wrap">
+    {% if messages_list %}
+    <table>
+      <thead>
+        <tr>
+          <th><span class="visually-hidden">Initial</span></th>
+          <th>From</th>
+          <th>Message</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for msg in messages_list %}
+        <tr class="row-link inbox-row" id="msg-row-{{ msg.id }}">
+          <!-- Avatar -->
+          <td onclick="window.location='{% url 'message_detail' msg.id %}'">
+            <div class="cell-avatar" aria-hidden="true">
+              {{ msg.display_name|first|upper }}
+            </div>
+          </td>
+          <!-- From -->
+          <td class="cell-grow" onclick="window.location='{% url 'message_detail' msg.id %}'">
+            <a class="cell-title" href="{% url 'message_detail' msg.id %}">{{ msg.display_name }}</a>
+            {% if msg.display_email != 'No email provided' %}
+            <div class="cell-sub">{{ msg.display_email }}</div>
+            {% endif %}
+          </td>
+          <!-- Preview -->
+          <td class="cell-clip cell-wide" onclick="window.location='{% url 'message_detail' msg.id %}'">
+            {{ msg.message|truncatechars:80 }}
+          </td>
+          <!-- Date -->
+          <td class="cell-date" onclick="window.location='{% url 'message_detail' msg.id %}'">
+            {{ msg.sent_at|date:"M d, Y" }}<br>
+            <span class="cell-sub">{{ msg.sent_at|time:"g:i A" }}</span>
+          </td>
+          <!-- Status -->
+          <td onclick="window.location='{% url 'message_detail' msg.id %}'">
+            {% if msg.is_read %}
+            <span class="badge badge-read" id="status-badge-{{ msg.id }}"><span class="badge-dot"></span>Read</span>
+            {% else %}
+            <span class="badge badge-new" id="status-badge-{{ msg.id }}"><span class="badge-dot"></span>New</span>
+            {% endif %}
+          </td>
+          <!-- Actions -->
+          <td class="cell-wide">
+            <div class="cell-actions">
+              <a href="{% url 'message_detail' msg.id %}" class="action-btn action-btn-view">View</a>
+              <button type="button" class="action-btn"
+                      id="toggle-btn-{{ msg.id }}"
+                      onclick="toggleRead({{ msg.id }})"
+                      title="Toggle read status">
+                {% if msg.is_read %}Unread{% else %}Read{% endif %}
+              </button>
+              <button type="button" class="action-btn action-btn-delete" onclick="confirmDelete({{ msg.id }}, '{{ msg.display_name|escapejs }}')">Delete</button>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      <p>
+        {% if filter_type == 'unread' %}No unread messages.{% elif filter_type == 'read' %}No read messages yet.{% else %}No messages yet. They'll appear here when visitors reach out.{% endif %}
+      </p>
+    </div>
+    {% endif %}
+  </div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function toggleRead(id) {
+  const res = await fetch(`/dashboard/inbox/${id}/toggle-read/`, {
+    method: 'POST',
+    headers: { 'X-CSRFToken': CSRF_TOKEN }
+  });
+  const data = await res.json();
+  const badge = document.getElementById(`status-badge-${id}`);
+  const btn = document.getElementById(`toggle-btn-${id}`);
+  if (data.is_read) {
+    badge.className = 'badge badge-read';
+    badge.innerHTML = '<span class="badge-dot"></span>Read';
+    btn.textContent = 'Unread';
+    showDashToast('Marked as read');
+  } else {
+    badge.className = 'badge badge-new';
+    badge.innerHTML = '<span class="badge-dot"></span>New';
+    btn.textContent = 'Read';
+    showDashToast('Marked as unread');
+  }
+}
+
+function confirmDelete(id, name) {
+  openConfirm(
+    'Delete Message',
+    `Delete this message from "${name}"? This cannot be undone.`,
+    async () => {
+      const res = await fetch(`/dashboard/inbox/${id}/delete/`, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': CSRF_TOKEN }
+      });
+      const data = await res.json();
+      if (data.success) {
+        const row = document.getElementById(`msg-row-${id}`);
+        if (row) row.remove();
+        showDashToast('Message deleted');
+      }
+    }
+  );
+}
+</script>
+{% endblock %}

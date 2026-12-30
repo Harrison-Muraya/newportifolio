@@ -1,18 +1,17 @@
 {% load static %}
 <section id="gallery" class="section-reveal">
   <div class="gallery-inner">
-    <span class="section-label">Gallery</span>
-    <h2 class="section-title">My Work</h2>
+    <div class="section-head"><h2 class="section-title">My Work</h2></div>
 
     <div class="gallery-toolbar">
       <div class="gallery-filters">
-        <button class="gallery-filter active" data-filter="all">All</button>
-        <button class="gallery-filter" data-filter="projects">Projects</button>
-        <button class="gallery-filter" data-filter="workspace">Workspace</button>
-        <button class="gallery-filter" data-filter="team">Team &amp; Events</button>
+        <button type="button" class="gallery-filter active" data-filter="all">All</button>
+        <button type="button" class="gallery-filter" data-filter="projects">Projects</button>
+        <button type="button" class="gallery-filter" data-filter="workspace">Workspace</button>
+        <button type="button" class="gallery-filter" data-filter="team">Team &amp; Events</button>
       </div>
       {% if request.user.is_superuser %}
-      <button onclick="openUploadModal()" class="btn-upload-gallery">
+      <button type="button" onclick="openUploadModal()" class="btn-upload-gallery">
         <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
         </svg>
@@ -29,14 +28,16 @@
           <div class="gallery-item"
                data-category="{{ img.category }}"
                data-id="{{ img.id }}"
+               role="button" tabindex="0" aria-label="Open {{ img.title }}"
+               onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }"
                onclick="openViewer({{ img.id }})">
             <img src="{{ img.image.url }}" alt="{{ img.title }}" loading="lazy">
             <div class="gallery-overlay">
               <div>
                 <div class="gallery-overlay-title">{{ img.title }}</div>
                 <div class="gallery-overlay-meta">
-                  <span>♥ {{ img.like_count }}</span>
-                  <span>💬 {{ img.comment_count }}</span>
+                  <span><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4l-7.7-7.7a4.5 4.5 0 016.4-6.4L12 7.6l1.3-1.3a4.5 4.5 0 016.4 6.4z"/></svg>{{ img.like_count }}<span class="visually-hidden"> likes</span></span>
+                  <span><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 011 1v11a1 1 0 01-1 1h-8l-5 4v-4H4a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>{{ img.comment_count }}<span class="visually-hidden"> comments</span></span>
                 </div>
               </div>
             </div>
@@ -74,7 +75,7 @@
 
 <!-- ============ UPLOAD MODAL (Admin only) ============ -->
 {% if request.user.is_superuser %}
-<div id="uploadModal">
+<div id="uploadModal" role="dialog" aria-modal="true" aria-label="Upload image">
   <div class="modal-card">
     <div class="modal-title">Upload Image</div>
     <form id="uploadForm" enctype="multipart/form-data">
@@ -118,17 +119,17 @@
 {% endif %}
 
 <!-- ============ IMAGE VIEWER MODAL ============ -->
-<div id="imageViewer">
-  <button class="viewer-close" onclick="closeViewer()" aria-label="Close">
+<div id="imageViewer" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button type="button" class="viewer-close" onclick="closeViewer()" aria-label="Close">
     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
   </button>
 
   <div class="viewer-main">
-    <button class="viewer-nav prev" onclick="navigateViewer(-1)" aria-label="Previous">
+    <button type="button" class="viewer-nav prev" onclick="navigateViewer(-1)" aria-label="Previous">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
     </button>
     <img id="viewerImage" src="" alt="" class="viewer-image">
-    <button class="viewer-nav next" onclick="navigateViewer(1)" aria-label="Next">
+    <button type="button" class="viewer-nav next" onclick="navigateViewer(1)" aria-label="Next">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
     </button>
   </div>
@@ -141,12 +142,12 @@
 
     <div class="viewer-actions">
       {% if request.user.is_authenticated %}
-      <button id="likeBtn" onclick="toggleLike()" data-id="">
+      <button type="button" id="likeBtn" aria-label="Like this image" onclick="toggleLike()" data-id="">
         <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
         <span id="likeCount">0</span>
       </button>
       {% else %}
-      <a href="{% url 'login' %}?next={% url 'about' %}" style="font-size:0.875rem;color:var(--ink-muted);text-decoration:none;">
+      <a href="{% url 'login' %}?next={% url 'about' %}">
         Sign in to like
       </a>
       {% endif %}
@@ -158,8 +159,8 @@
 
     {% if request.user.is_authenticated %}
     <div class="viewer-comment-form">
-      <input id="commentInput" type="text" placeholder="Add a comment…" autocomplete="off">
-      <button class="btn-post" onclick="submitComment()">Post</button>
+      <input id="commentInput" type="text" aria-label="Add a comment" placeholder="Add a comment…" autocomplete="off">
+      <button type="button" class="btn-post" onclick="submitComment()">Post</button>
     </div>
     {% else %}
     <div class="viewer-login-prompt">

@@ -1,0 +1,21 @@
+{% comment %}
+  Draws a case study as a line with stops. Pass slug, and size="lg" for the
+  large version. A slug that is not listed here simply shows nothing.
+{% endcomment %}
+{% if slug == 'harrison-agent' %}
+<div class="sysline-box"><ol class="sysline{% if size == 'lg' %} sysline-lg{% endif %}" aria-label="How it runs"><li>Question</li><li>Router</li><li>Specialist</li><li>Monitor</li><li>Reply</li></ol></div>
+{% elif slug == 'hostpro' %}
+<div class="sysline-box"><ol class="sysline{% if size == 'lg' %} sysline-lg{% endif %}" aria-label="How it runs"><li>Register</li><li>Pick a plan</li><li>Celery job</li><li>Proxmox VM</li></ol></div>
+{% elif slug == 'kena-coin' %}
+<div class="sysline-box"><ol class="sysline{% if size == 'lg' %} sysline-lg{% endif %}" aria-label="How it runs"><li>Pending</li><li>RSA signed</li><li>Confirmed</li></ol></div>
+{% elif slug == 'ride-hailing' %}
+<div class="sysline-box"><ol class="sysline{% if size == 'lg' %} sysline-lg{% endif %}" aria-label="How it runs"><li>Roles</li><li>FastAPI</li><li>PostgreSQL</li></ol></div>
+{% elif slug == 'domain-platform' %}
+<div class="sysline-box"><ol class="sysline{% if size == 'lg' %} sysline-lg{% endif %}" aria-label="How it runs"><li>Search</li><li>Register</li><li>Manage</li></ol></div>
+{% elif slug == 'blockchain-app' %}
+<div class="sysline-box"><ol class="sysline{% if size == 'lg' %} sysline-lg{% endif %}" aria-label="How it runs"><li>Transaction</li><li>Django</li><li>Chain</li><li>History</li></ol></div>
+{% elif slug == 'api-platform' %}
+<div class="sysline-box"><ol class="sysline{% if size == 'lg' %} sysline-lg{% endif %}" aria-label="How it runs"><li>Routes</li><li>OpenAPI</li><li>Live docs</li></ol></div>
+{% elif slug == 'homeserver' %}
+<div class="sysline-box"><ol class="sysline{% if size == 'lg' %} sysline-lg{% endif %}" aria-label="How it runs"><li>Bare metal</li><li>Proxmox</li><li>Virtual machines</li><li>Services</li></ol></div>
+{% endif %}

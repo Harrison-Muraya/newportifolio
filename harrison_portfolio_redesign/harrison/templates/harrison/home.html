@@ -1,0 +1,41 @@
+{% extends 'harrison/base.html' %}
+{% load static %}
+
+{% block content %}
+  {% include 'partials/header.html' %}
+  <main id="main">
+    {% include 'partials/hero.html' %}
+
+    <section id="projects" class="page-shell">
+      <div class="section-head">
+        <h2 class="section-title">Three systems</h2>
+      </div>
+      <div class="featured-row">
+        {% for study in case_studies %}
+        <article class="work-card">
+          <div class="work-copy">
+            <h3 class="proj-title"><a class="card-link" href="{% url 'work_detail' study.slug %}">{{ study.title }}</a></h3>
+            <p class="proj-desc">{{ study.summary }}</p>
+            <p class="work-meta">{% for tag in study.tags %}{{ tag }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+            <p class="work-card-links">
+              {% if study.video %}
+              <a class="proj-link" href="{{ study.video }}" target="_blank" rel="noopener">{{ study.video_label|default:"Watch video" }}</a>
+              {% endif %}
+              <button type="button" class="proj-link proj-link-btn" data-ask-agent="Tell me about {{ study.title }}">Ask agent</button>
+            </p>
+          </div>
+          {% include 'partials/system_line.html' with slug=study.slug %}
+        </article>
+        {% endfor %}
+      </div>
+      <p class="featured-links">
+        <a class="btn" href="{% url 'work' %}">All work</a>
+        <a class="btn btn-outline" href="{% url 'lab' %}">Play in the lab</a>
+        <button type="button" class="btn btn-outline" data-open-agent>Ask Harrison</button>
+      </p>
+    </section>
+
+    {% include 'partials/agent_chat.html' %}
+  </main>
+  {% include 'partials/footer.html' %}
+{% endblock %}
